@@ -1,0 +1,335 @@
+/* Set some variables that we also read, change & use in JS with a global scope (:root = highest element in our DOM) */
+:root{
+    --size-background-boxes:20px;
+    --primairy-color:#1255a7;
+    --background-color:#81aefe;
+    --secondairy-color:#ff0000;
+    --light-color:white;
+}
+
+/* Reset some default values and make sure the user can't select text or elements on the page */
+*{
+    margin:0;
+    padding:0;
+    list-style:none;
+    box-sizing:border-box;
+    text-decoration:none;
+    user-select:none;
+    position:relative;
+    z-index:2;
+}
+
+#payoff{
+    position:fixed;
+    width:100%;
+    height:100%;
+    font-size:17rem;
+    color:var(--primairy-color);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-transform:uppercase;
+}
+
+#videos{
+    position:fixed;
+    height:100vh;
+    aspect-ratio:9/16;
+    left:100%;
+    overflow:visible;
+    z-index:3;
+}
+
+
+#videos section{
+    position:absolute;
+    width:100%;
+    height:100%;
+    left:0px;
+    top:0px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    transition:all 200ms ease-in-out;
+    background-color:var(--light-color);
+    border-left:2px solid var(--primairy-color)
+}
+
+#videos section.active{
+    left:-100%;
+}
+
+#videos section video {
+    height:100%;
+    padding:50px;
+    aspect-ratio:9/16
+}
+
+/* Mix blend mode for the overlay of the text to interact with the video. See: https://ilyashubin.github.io/FilterBlend/ */
+#videos section span{
+    position:absolute;
+    text-align:center;
+    transform:rotate(-90deg);
+    color:var(--primairy-color);
+    font-size:10rem;
+    line-height:8rem;
+    mix-blend-mode:color-burn;
+}
+
+#mouse{
+    --mouse-top:0px;
+    --mouse-left:0px;
+    transform:translate(-50%,-50%);
+    position:fixed;
+    left:var(--mouse-x);
+    top:var(--mouse-y);
+    width:20px;
+    aspect-ratio:1;
+    z-index:11;
+    pointer-events:none;
+}
+
+/* You can use ::before and ::after to add text or elements before or after the default context. This prevents extra elements when they don't have content themselves (here it is just 2 lines) */
+#mouse::after,
+#mouse::before {
+    content:"";
+    position:absolute;
+    width:200vw;
+    height:2px;
+    left:calc(-100vw + 10px);
+    top:calc(50% - 1px);
+    background-color:var(--secondairy-color);
+}
+
+#mouse::after{
+    transform:rotate(90deg)
+}
+
+
+#mouse>div{
+    width:20px;
+    aspect-ratio:1;
+    background-color:var(--secondairy-color);
+    border:7px solid var(--light-color);
+    outline:2px solid var(--secondairy-color);
+    border-radius:50%;
+}
+
+#mouse.active>div{
+    border:2px solid var(--light-color)
+}
+
+@font-face {
+    font-family:"Kitt";
+    src: url("../fonts/knightrider.ttf");
+}
+
+/* Set the HTML fotn-size to make use of it in rem units. See: https://katydecorah.com/css-ruler/  */
+html{
+    font-size:30px;
+}
+
+a>*{
+    pointer-events:none;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    flex-direction:column;
+    cursor:none;
+    font-family:"Kitt", Arial, Helvetica, sans-serif;
+}
+
+header{
+    position:fixed;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    top:0px;
+    width:calc(50 * var(--size-background-boxes));
+    z-index:3;
+}
+
+header #logo{
+    width:calc(4 * var(--size-background-boxes));
+    aspect-ratio:4/5;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background-color:var(--primairy-color);
+    overflow:hidden;
+}
+
+header nav ul a:hover::after,
+header #logo:hover::after{
+    left:0%;
+}
+
+
+/* 
+Why is the color blue and not red in the slide-in box?
+3 reasons for it:
+- Selector specificity: if the specificity is the same it is the later one (hover over the selector to see the specificity). 
+- Otherwise it is always the "heavier" one
+- You can set it to !important to not let it be overwritten (unless there is a later !important again
+*/
+header nav ul a::after{
+    background-color:var(--primairy-color) !important;
+}
+
+header #logo::after,
+header nav ul a::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-color:var(--secondairy-color);
+    left:-100%;
+    transition:all 300ms linear;
+}
+
+
+
+
+
+
+header #logo svg{
+    width:80%;
+    height:auto;
+    transform:translateX(5px);
+    fill:var(--light-color)
+}
+
+header nav ul{
+    display:flex;
+    gap:var(--size-background-boxes);
+}
+
+header nav ul a{
+    display:flex;
+    align-items:center;
+    background-color:var(--light-color);
+    color:var(--primairy-color);
+    font-size:0.8rem;
+    text-transform:uppercase;
+    padding-left:var(--size-background-boxes);
+    width:calc(12 * var(--size-background-boxes));
+    height:calc(3 * var(--size-background-boxes));
+    border:2px solid var(--primairy-color);
+    transition:all 200ms ease-in-out;
+    overflow:hidden;
+}
+
+header nav ul a:hover{
+    color:var(--light-color);
+}
+
+header nav ul a:hover div{
+    background-color:var(--light-color);
+}
+
+header nav ul a div{
+    position:absolute;
+    top:2.5px;
+    right:2.5px;
+    background-color:var(--primairy-color);
+    width:calc(2.5 * var(--size-background-boxes));
+    aspect-ratio:1;
+    overflow:hidden;
+    transition:all 300ms linear;
+}
+
+header nav ul a div svg{
+    position:absolute;
+    width:100%;
+    height:100%;
+    transition:all 300ms linear;
+}
+
+header nav ul a:hover div svg{
+    transform:translate(100%,-100%);
+}
+
+header nav ul a div svg path{
+    stroke:var(--light-color);
+}
+
+/* last-child and ::after or ::before are psuedo selectors, see:https://flukeout.github.io/ */
+header nav ul a div svg:last-child{
+    left:-100%;
+    top:100%;
+}
+
+header nav ul a div svg:last-child path{
+    stroke:var(--primairy-color);
+}
+
+canvas{
+    position:fixed;
+    width:3000px;
+    height:2000px;
+    top:0;
+    left:50%;
+    transform:translateX(-1500px);
+    z-index:1;
+}
+
+section{
+    min-height:100dvh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+section #kitt{
+    --location-kitt:0px;
+    --rotation-kitt:0deg;
+    --wheel-size:75px;
+    --wheel-offset:0px;
+    transform:translateX(var(--location-kitt)) rotate(var(--rotation-kitt)); 
+}
+
+section #kitt>img{
+    width:700px;
+    height:auto;
+    z-index:3;
+}
+
+@keyframes kitt_light {
+    0%,20%      { background-position-x:-100px; }
+    80%,100%    { background-position-x:100px; }
+}
+
+section #kitt>.light{
+    left:250px;
+    top:311px;
+    position:absolute;
+    width:200px;
+    height:20px;
+    background:linear-gradient(90deg,var(--light-color) 0%,var(--secondairy-color) 47%,var(--secondairy-color) 53%,var(--light-color)  100%) var(--light-color) no-repeat;
+    background-position:0px center;
+    animation-name:kitt_light;
+    animation-duration:800ms;
+    animation-iteration-count:infinite;
+    animation-timing-function:ease;
+    animation-direction:alternate;
+}
+
+section #kitt>.wheel{
+    position:absolute;
+    width:var(--wheel-size);
+    transform:translateX(var(--wheel-offset));
+    height:200px;
+    left:10px;
+    bottom:25px;
+    background-color:var(--primairy-color);
+    border-radius:15px;
+}
+section #kitt>.wheel:last-child{
+    left:auto;
+    right:10px;
+}
